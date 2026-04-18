@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>한국걸스카우트 대원 모집 안내서</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+        .badge {
+            display: inline-block;
+            background: white;
+            color: #f5576c;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            margin-top: 15px;
+            font-size: 0.9em;
+        }
+        nav {
+            background: #2d3436;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        nav a:hover {
+            background: #f5576c;
+            transform: translateY(-2px);
+        }
+        main {
+            padding: 40px 30px;
+        }
+        section {
+            margin-bottom: 40px;
+            padding: 30px;
+            border-radius: 15px;
+            background: #f8f9fa;
+        }
+        section h2 {
+            color: #2d3436;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #f5576c;
+        }
+        section h3 {
+            color: #6c5ce7;
+            font-size: 1.3em;
+            margin: 20px 0 10px;
+        }
+        .highlight-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        .highlight-box h3 {
+            color: white;
+            margin-bottom: 15px;
+        }
+        ul {
+            padding-left: 25px;
+        }
+        li {
+            margin-bottom: 10px;
+            position: relative;
+        }
+        .target-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .target-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border: 2px solid #f5576c;
+            transition: transform 0.3s;
+        }
+        .target-card:hover {
+            transform: translateY(-5px);
+        }
+        .target-card h4 {
+            color: #f5576c;
+            font-size: 1.4em;
+            margin-bottom: 10px;
+        }
+        .target-card .age {
+            background: #f5576c;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            margin: 10px 0;
+        }
+        .activity-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .activity-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border-left: 4px solid #f5576c;
+        }
+        .activity-item strong {
+            display: block;
+            color: #6c5ce7;
+            margin-bottom: 5px;
+        }
+        .steps {
+            counter-reset: step;
+        }
+        .step {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        .step-number {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        .step-content h4 {
+            color: #2d3436;
+            margin-bottom: 5px;
+        }
+        .contact-box {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        .contact-box h3 {
+            color: white;
+            margin-bottom: 20px;
+        }
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        .contact-item {
+            text-align: center;
+        }
+        .contact-item strong {
+            display: block;
+            font-size: 1.2em;
+            margin-bottom: 5px;
+        }
+        footer {
+            background: #2d3436;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        footer p {
+            opacity: 0.8;
+            font-size: 0.9em;
+        }
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.8em; }
+            section { padding: 20px; }
+            nav a { padding: 8px 15px; font-size: 0.9em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌟 한국걸스카우트 대원 모집 🌟</h1>
+            <p>소녀들의 꿈을 펼쳐주는 글로벌 네트워크!</p>
+            <div class="badge">2026년 대원 모집중</div>
+        </header>
+        
+        <nav>
+            <a href="#about">걸스카우트란?</a>
+            <a href="#target">대상</a>
+            <a href="#activity">활동</a>
+            <a href="#benefits">혜택</a>
+            <a href="#join">가입방법</a>
+            <a href="#contact">연락처</a>
+        </nav>
+        
+        <main>
+            <section id="about">
+                <h2>🎯 걸스카우트 소개</h2>
+                <div class="target-grid">
+                    <div class="target-card">
+                        <h4>🏛️ 역사</h4>
+                        <p>1946년 설립,<br>대한민국 유일의<br>소녀 청소년 단체</p>
+                    </div>
+                    <div class="target-card">
+                        <h4>🌍 세계연맹</h4>
+                        <p>150개국 1,000만 명<br>글로벌 네트워크<br>WAGGGS 정회원</p>
+                    </div>
+                    <div class="target-card">
+                        <h4>💎 핵심가치</h4>
+                        <p>자립심 · 친절 · 재미<br>용기 · community<br>5대 가치</p>
+                    </div>
+                    <div class="target-card">
+                        <h4>🎓 교육목표</h4>
+                        <p>리더십 · 창의력<br>국제교류 · 봉사로<br>전인교육</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="target">
+                <h2>👥 모집 대상</h2>
+                <p>초등학생부터 고등학생까지, 모든 소녀들의 도전을 환영합니다!</p>
+                <div class="target-grid">
+                    <div class="target-card">
+                        <h4>🏫 초등학생</h4>
+                        <div class="age">1~6학년</div>
+                        <p>친구들과 함께 느끼는<br>첫 번째 모험의 기록</p>
+                    </div>
+                    <div class="target-card">
+                        <h4>🏫 중학생</h4>
+                        <div class="age">1~3학년</div>
+                        <p>자아를 발견하고<br>리더십을 키워가는 시기</p>
+                    </div>
+                    <div class="target-card">
+                        <h4>🏫 고등학생</h4>
+                        <div class="age">1~3학년</div>
+                        <p>사회적 책임감과<br>글로벌 시야를 키우는 시기</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="activity">
+                <h2>⚡ 활동 소개</h2>
+                <p>걸스카우트는 다양한 활동을 통해 소녀들의 잠재력을 개발합니다.</p>
+                
+                <h3>📚 학습 활동</h3>
+<div class="activity-list">
+                    <div class="activity-item">
+                        <strong>🧭 스카웃 배지</strong>
+                        다양한 스카웃 배지 프로그램
+                    </div>
+                    <div class="activity-item">
+                        <strong>🔬 STEM 교육</strong>
+                        과학, 기술, 공학, 수학 교육
+                    </div>
+                    <div class="activity-item">
+                        <strong>🌍 국제교류</strong>
+                        해외 캠프 및 교환 프로그램
+                    </div>
+                    <div class="activity-item">
+                        <strong>🏕️ 야외활동</strong>
+                        캠핑, 트레킹, 자연 탐험
+                    </div>
+                    <div class="activity-item">
+                        <strong>🎨 문화예술</strong>
+                        미술, 음악, 전통 문화
+                    </div>
+                    <div class="activity-item">
+                        <strong>💪 리더십 훈련</strong>
+                        팀 빌딩, 리더십 교육
+                    </div>
+                </div>
+                
+                <div class="highlight-box" style="margin-top:25px;">
+                    <h3>🎪 계절별 행사</h3>
+                    <ul>
+                        <li><strong>봄:</strong> 개막식, 전국대체훈련</li>
+                        <li><strong>여름:</strong> 전국단원ときには, 야외캠프</li>
+                        <li><strong>가을:</strong> 가을 행사, 지역사회 활동</li>
+                        <li><strong>겨울:</strong> 스노클,겨울 이벤트</li>
+                    </ul>
+                </div>
+                    <div class="activity-item">
+                        <strong>🔬 STEM 교육</strong>
+                        과학, 기술, 공학, 수학 교육
+                    </div>
+                    <div class="activity-item">
+                        <strong>🌍 국제교류</strong>
+                        해외 캠프 및 교환 프로그램
+                    </div>
+                    <div class="activity-item">
+                        <strong>🏕️ 야외활동</strong>
+                        캠핑, trekking, 자연 탐험
+                    </div>
+                    <div class="activity-item">
+                        <strong>🎨 문화예술</strong>
+                        미술, 음악, 전통 문화
+                    </div>
+                    <div class="activity-item">
+                        <strong>💪 리더십 훈련</strong>
+                        팀 빌딩,考えられます
+                    </div>
+                </div>
+                
+                <div class="highlight-box" style="margin-top:25px;">
+                    <h3>🎪 계절별 행사</h3>
+                    <ul>
+                        <li><strong>봄:</strong> 개irikan, 전국대체دريب</li>
+                        <li><strong>여름:</strong> 전국단원ointer crítica, 야외캠프</li>
+                        <li><strong가을:</strong> 가을 Партизан, 지역사회 활동</li>
+                        <li><strong>겨울:</strong> 스노클,��이벤트</li>
+                    </ul>
+                </div>
+            </section>
+            
+            <section id="benefits">
+                <h2>🎁 대원 혜택</h2>
+                <ul>
+                    <li>✅ <strong>전문적인 리더 교육</strong>: 경험 많은 지도자로부터指導</li>
+                    <li>✅ <strong>외국어 학습 기회</strong>: 국제교류를 통한 소통 능력 향상</li>
+                    <li>✅ <strong>대학 진학 가산점</strong>:百分之百 대학 Admissions에서德育 활동으로 인정</li>
+                    <li>✅ <strong>평생의 우정</strong>: 전국의 걸스카우트 친구들이 된다</li>
+                    <li>✅ <strong>자기 개발 프로그램</strong>: 다양한 배지를 통한fg成就感</li>
+                    <li>✅ <strong>대학생 mento돌봄 sistema</strong>: 선배들과 지속적인 연락</li>
+                </ul>
+            </section>
+            
+            <section id="join">
+                <h2>📝 가입 방법</h2>
+                <p>간편한 가입 절차로 걸스카우트의一원이 되어보세요!</p>
+                
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>상담 문의</h4>
+                            <p>하단 연락처로 전화하거나所属 법무사 critérios 확인</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>가입 신청서 제출</h4>
+                            <p>학생 증명서와 보호자 동의서 준비</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>입단식 참여</h4>
+                            <p>새로운 친구들과 함께하는 입단 행사</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>활동 시작!</h4>
+                            <p>다양한 프로그램과 함께 성장의旅程 시작</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="highlight-box">
+                    <h3>💰入会료 및 연회비</h3>
+                    <p>入会료:cca. 30,000원 (유니폼, 배지 포함)<br>
+                    연회비:cca. 50,000원/연간<br>
+                    * 자세한 금액은 소속 지방연맹에 문occhi cụ thể</p>
+                </div>
+            </section>
+            
+            <section id="contact">
+                <h2>📞 연락처</h2>
+                <div class="contact-box">
+                    <h3>한국걸스카우트연맹 중앙본부</h3>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <strong>📞</strong>
+                            02-733-6803
+                        </div>
+                        <div class="contact-item">
+                            <strong>🌐</strong>
+                            www.girlscout.or.kr
+                        </div>
+                        <div class="contact-item">
+                            <strong>📧</strong>
+                            info@girlscout.or.kr
+                        </div>
+                    </div>
+                    <br>
+                    <p>서울시 종로구 사직로8길 21 (사직동 12-78)</p>
+                    <p>가장 가까운 지방연맹이나학교를 통한 문의也可以</p>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>© 2026 한국걸스카우트연맹 | All Rights Reserved</p>
+            <p>소녀들의 꿈이 커지는 곳 🌟</p>
+        </footer>
+    </div>
+</body>
+</html>

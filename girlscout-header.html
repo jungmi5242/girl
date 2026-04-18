@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>걸스카우트 한국연맹</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --color-primary: #7b3fa0;
+      --color-primary-dark: #5c2d78;
+      --color-accent: #e6007e;
+      --color-top-bg: #f5f5f5;
+      --color-white: #ffffff;
+      --color-text: #333333;
+      --color-text-light: #666666;
+      --font-main: 'Malgun Gothic', '맑은 고딕', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-main);
+      color: var(--color-text);
+      background: #f0f0f0;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ─── TOP BAR ─────────────────────────────────────────── */
+    .top-bar {
+      background: var(--color-top-bg);
+      border-bottom: 1px solid #ddd;
+      height: 36px;
+    }
+    .top-bar__inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+    }
+    .top-bar__links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--color-text-light);
+    }
+    .top-bar__links a {
+      color: var(--color-text-light);
+      transition: color 0.2s;
+    }
+    .top-bar__links a:hover { color: var(--color-primary); }
+    .top-bar__links .sep { color: #ccc; }
+    .top-bar__sns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .top-bar__sns a {
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-size: 11px;
+      color: var(--color-white);
+      transition: opacity 0.2s;
+    }
+    .top-bar__sns a:hover { opacity: 0.8; }
+    .sns-youtube  { background: #ff0000; }
+    .sns-naver    { background: #03c75a; }
+    .sns-facebook { background: #1877f2; }
+    .sns-twitter  { background: #1da1f2; }
+    .sns-insta    { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+
+    /* ─── MAIN HEADER ─────────────────────────────────────── */
+    .main-header {
+      background: var(--color-white);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .main-header__inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* LOGO */
+    .header-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .header-logo__icon {
+      width: 54px;
+      height: 54px;
+      background: var(--color-primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-white);
+      font-size: 22px;
+    }
+    .header-logo__text {
+      display: flex;
+      flex-direction: column;
+    }
+    .header-logo__text .ko {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--color-primary);
+      letter-spacing: -0.5px;
+    }
+    .header-logo__text .en {
+      font-size: 10px;
+      color: var(--color-text-light);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    /* NAV */
+    .main-nav { display: flex; align-items: center; }
+    .main-nav__list {
+      display: flex;
+      list-style: none;
+      gap: 0;
+    }
+    .main-nav__item { position: relative; }
+    .main-nav__link {
+      display: block;
+      padding: 0 18px;
+      height: 80px;
+      line-height: 80px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--color-text);
+      white-space: nowrap;
+      transition: color 0.2s, background 0.2s;
+    }
+    .main-nav__item:hover .main-nav__link {
+      color: var(--color-primary);
+      background: #faf5ff;
+    }
+    .main-nav__item:hover .dropdown { display: block; }
+
+    /* DROPDOWN */
+    .dropdown {
+      display: none;
+      position: absolute;
+      top: 80px;
+      left: 0;
+      background: var(--color-white);
+      min-width: 180px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+      border-top: 3px solid var(--color-primary);
+      z-index: 999;
+    }
+    .dropdown li { list-style: none; }
+    .dropdown a {
+      display: block;
+      padding: 10px 18px;
+      font-size: 13px;
+      color: var(--color-text);
+      border-bottom: 1px solid #f0f0f0;
+      transition: background 0.15s, color 0.15s;
+    }
+    .dropdown a:hover {
+      background: #f5eeff;
+      color: var(--color-primary);
+      padding-left: 22px;
+    }
+
+    /* SEARCH */
+    .header-search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: 10px;
+    }
+    .header-search__form {
+      display: flex;
+      align-items: center;
+      border: 1.5px solid #ddd;
+      border-radius: 20px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .header-search__form:focus-within {
+      border-color: var(--color-primary);
+    }
+    .header-search__input {
+      border: none;
+      outline: none;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-family: var(--font-main);
+      width: 160px;
+      background: transparent;
+    }
+    .header-search__btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px 12px;
+      color: var(--color-primary);
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+    .header-search__btn:hover { color: var(--color-accent); }
+
+    /* ─── MEGA MENU OVERLAY (optional full-width style) ──── */
+    .nav-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.15);
+      z-index: 998;
+      pointer-events: none;
+    }
+    .main-nav__item:hover ~ .nav-overlay { display: block; }
+
+    /* ─── HERO SECTION (샘플 콘텐츠) ─────────────────────── */
+    .hero {
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+      color: var(--color-white);
+      text-align: center;
+      padding: 100px 20px;
+    }
+    .hero h1 { font-size: 36px; font-weight: 700; margin-bottom: 14px; }
+    .hero p  { font-size: 16px; opacity: 0.9; margin-bottom: 32px; }
+    .hero__btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 13px 32px;
+      border-radius: 30px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); opacity: 0.9; }
+    .btn-white { background: var(--color-white); color: var(--color-primary); }
+    .btn-outline { border: 2px solid var(--color-white); color: var(--color-white); background: transparent; }
+
+    /* ─── CONTENT SECTION ────────────────────────────────── */
+    .section {
+      max-width: 1200px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+    .section__title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 24px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--color-primary);
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--color-white);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 6px 20px rgba(0,0,0,0.12); }
+    .card__thumb {
+      height: 160px;
+      background: linear-gradient(135deg, #e8d5f5, #f5d0e8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      color: var(--color-primary);
+    }
+    .card__body { padding: 16px; }
+    .card__body h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+    .card__body p  { font-size: 13px; color: var(--color-text-light); line-height: 1.5; }
+
+    /* ─── FOOTER ─────────────────────────────────────────── */
+    footer {
+      background: #2d2d2d;
+      color: #aaa;
+      padding: 40px 20px;
+      font-size: 13px;
+      text-align: center;
+      line-height: 1.8;
+    }
+    footer strong { color: var(--color-white); }
+
+    /* ─── MOBILE ─────────────────────────────────────────── */
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 22px;
+      color: var(--color-primary);
+    }
+
+    @media (max-width: 900px) {
+      .main-nav, .header-search { display: none; }
+      .mobile-menu-btn { display: block; }
+      .top-bar__links .sep,
+      .top-bar__links a:not(.mobile-show) { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ░░░ TOP BAR ░░░ -->
+  <div class="top-bar">
+    <div class="top-bar__inner">
+      <nav class="top-bar__links">
+        <a href="#">홈</a>
+        <span class="sep">|</span>
+        <a href="#">로그인</a>
+        <span class="sep">|</span>
+        <a href="#">회원가입</a>
+        <span class="sep">|</span>
+        <a href="#">시설예약</a>
+        <span class="sep">|</span>
+        <a href="#">English</a>
+        <span class="sep">|</span>
+        <a href="#">세계연맹</a>
+      </nav>
+      <div class="top-bar__sns">
+        <a href="#" class="sns-youtube" title="유튜브"><i class="fab fa-youtube"></i></a>
+        <a href="#" class="sns-naver"   title="네이버 블로그"><i class="fas fa-n"></i></a>
+        <a href="#" class="sns-facebook" title="페이스북"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="sns-twitter"  title="트위터"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="sns-insta"    title="인스타그램"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ░░░ MAIN HEADER ░░░ -->
+  <header class="main-header">
+    <div class="main-header__inner">
+
+      <!-- LOGO -->
+      <a href="#" class="header-logo">
+        <div class="header-logo__icon">
+          <i class="fas fa-leaf"></i>
+        </div>
+        <div class="header-logo__text">
+          <span class="ko">걸스카우트 한국연맹</span>
+          <span class="en">Girl Scouts of Korea</span>
+        </div>
+      </a>
+
+      <!-- NAVIGATION -->
+      <nav class="main-nav">
+        <ul class="main-nav__list">
+
+          <li class="main-nav__item">
+            <a href="#" class="main-nav__link">연맹소개</a>
+            <ul class="dropdown">
+              <li><a href="#">총재 인사말</a></li>
+              <li><a href="#">연맹 역사</a></li>
+              <li><a href="#">연맹 조직</a></li>
+              <li><a href="#">가입 안내</a></li>
+            </ul>
+          </li>
+
+          <li class="main-nav__item">
+            <a href="#" class="main-nav__link">활동안내</a>
+            <ul class="dropdown">
+              <li><a href="#">교육 프로그램</a></li>
+              <li><a href="#">지도자 연수</a></li>
+              <li><a href="#">음악 활동</a></li>
+              <li><a href="#">활동 자료</a></li>
+            </ul>
+          </li>
+
+          <li class="main-nav__item">
+            <a href="#" class="main-nav__link">새소식</a>
+            <ul class="dropdown">
+              <li><a href="#">공지사항</a></li>
+              <li><a href="#">연맹 소식</a></li>
+              <li><a href="#">보도자료</a></li>
+              <li><a href="#">행사 일정</a></li>
+            </ul>
+          </li>
+
+          <li class="main-nav__item">
+            <a href="#" class="main-nav__link">홍보마당</a>
+            <ul class="dropdown">
+              <li><a href="#">홍보대사</a></li>
+              <li><a href="#">홍보 영상</a></li>
+              <li><a href="#">행사 갤러리</a></li>
+              <li><a href="#">뉴스레터</a></li>
+            </ul>
+          </li>
+
+          <li class="main-nav__item">
+            <a href="#" class="main-nav__link">온라인활동</a>
+            <ul class="dropdown">
+              <li><a href="#">온라인 연수</a></li>
+              <li><a href="#">대원 활동</a></li>
+            </ul>
+          </li>
+
+          <li class="main-nav__item">
+            <a href="#" class="main-nav__link">지방연맹</a>
+            <ul class="dropdown">
+              <li><a href="#">서울</a></li>
+              <li><a href="#">부산</a></li>
+              <li><a href="#">대구</a></li>
+              <li><a href="#">인천</a></li>
+              <li><a href="#">광주</a></li>
+              <li><a href="#">대전</a></li>
+              <li><a href="#">경기</a></li>
+              <li><a href="#">가톨릭연맹</a></li>
+            </ul>
+          </li>
+
+          <li class="main-nav__item">
+            <a href="#" class="main-nav__link">시설예약</a>
+          </li>
+
+        </ul>
+      </nav>
+
+      <!-- SEARCH + MOBILE BTN -->
+      <div class="header-search">
+        <form class="header-search__form" action="#">
+          <input class="header-search__input" type="text" placeholder="검색어를 입력하세요" />
+          <button class="header-search__btn" type="submit"><i class="fas fa-search"></i></button>
+        </form>
+      </div>
+
+      <button class="mobile-menu-btn" aria-label="메뉴 열기">
+        <i class="fas fa-bars"></i>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- ░░░ HERO (샘플 콘텐츠) ░░░ -->
+  <section class="hero">
+    <h1>함께 성장하는 걸스카우트</h1>
+    <p>미래를 이끌어갈 소녀들의 꿈과 도전을 응원합니다</p>
+    <div class="hero__btns">
+      <a href="#" class="btn btn-white">가입 안내</a>
+      <a href="#" class="btn btn-outline">활동 알아보기</a>
+    </div>
+  </section>
+
+  <!-- ░░░ SAMPLE CONTENT ░░░ -->
+  <div class="section">
+    <h2 class="section__title">주요 활동</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="card__thumb"><i class="fas fa-campground"></i></div>
+        <div class="card__body">
+          <h3>야영 활동</h3>
+          <p>자연 속에서 배우는 생존 기술과 팀워크, 리더십 프로그램</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card__thumb"><i class="fas fa-hands-helping"></i></div>
+        <div class="card__body">
+          <h3>봉사 활동</h3>
+          <p>지역사회와 함께하는 다양한 봉사 프로젝트와 나눔 활동</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card__thumb"><i class="fas fa-globe-asia"></i></div>
+        <div class="card__body">
+          <h3>국제 교류</h3>
+          <p>세계 각국 걸스카우트와의 교류 프로그램 및 국제 행사 참가</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card__thumb"><i class="fas fa-music"></i></div>
+        <div class="card__body">
+          <h3>문화 예술</h3>
+          <p>음악, 미술, 공연 등 다양한 문화 예술 체험 활동</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ░░░ FOOTER ░░░ -->
+  <footer>
+    <strong>걸스카우트 한국연맹</strong><br />
+    서울특별시 중구 세종대로 ○○ &nbsp;|&nbsp; 대표전화: 02-733-6801~8 &nbsp;|&nbsp; 이메일: gsk@girlscout.or.kr<br />
+    Copyright © Girl Scouts of Korea. All rights reserved.
+  </footer>
+
+</body>
+</html>
